@@ -9,7 +9,7 @@ from app.routers import healthcheck
 app = FastAPI()
 
 
-logger.add("../app.log", rotation="250 MB", compression="zip", level="INFO")
+logger.add("logs/app.log", rotation="250 MB", compression="zip", level="INFO")
 
 app.include_router(healthcheck.router)
 

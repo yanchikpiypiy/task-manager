@@ -72,6 +72,8 @@ services:
       dockerfile: Dockerfile
     env_file:
       - .env
+    environment:
+      - CELERYBEAT_SCHEDULE_FILENAME=/code/celery/celerybeat-schedule
     depends_on:
       - postgres
       - redis
@@ -84,7 +86,7 @@ services:
       - ./pyproject.toml:/code/pyproject.toml
       - ./uv.lock:/code/uv.lock
     command: >
-      uv run celery -A app.celery.celery beat --loglevel=info
+      uv run celery -A app.celery.celery beat --loglevel=info --schedule=/code/celery/celerybeat-schedule
 
   flower:
     build:
