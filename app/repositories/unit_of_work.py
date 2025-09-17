@@ -1,6 +1,7 @@
 from __future__ import annotations
 
 from abc import ABC, abstractmethod
+from typing import Self
 
 from sqlalchemy.ext.asyncio import AsyncSession
 
@@ -25,7 +26,7 @@ class UnitOfWork(AbstractUnitOfWork):
         self.session = session
         self.users: UserRepository = UserRepository(self.session, model=User)
 
-    async def __aenter__(self) -> UnitOfWork:
+    async def __aenter__(self) -> Self:
         return self
 
     async def __aexit__(self, exc_type, exc_val, exc_tb) -> None:
@@ -35,11 +36,11 @@ class UnitOfWork(AbstractUnitOfWork):
             await self.commit()
         await self.session.close()
 
-    async def commit(self):
+    async def commit(self) -> None:
         await self.session.commit()
 
-    async def rollback(self):
+    async def rollback(self) -> None:
         await self.session.rollback()
 
-    async def close(self):
+    async def close(self) -> None:
         await self.session.close()

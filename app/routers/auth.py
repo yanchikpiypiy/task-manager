@@ -1,3 +1,5 @@
+from typing import Annotated
+
 from fastapi import APIRouter, Depends, HTTPException, status
 from fastapi.security import OAuth2PasswordRequestForm
 
@@ -16,7 +18,9 @@ router = APIRouter()
 @router.post(
     "/register", response_model=UserResponse, status_code=status.HTTP_201_CREATED
 )
-async def register_user(user: UserCreate, uow: UnitOfWork = Depends(get_uow)):
+async def register_user(
+    user: UserCreate, uow: Annotated[UnitOfWork, Depends(get_uow)]
+) -> UserResponse:
     async with uow:
         # Check duplicates
         if await uow.users.get_by_email(user.email):
@@ -35,8 +39,9 @@ async def register_user(user: UserCreate, uow: UnitOfWork = Depends(get_uow)):
 
 @router.post("/token", response_model=Token)
 async def login(
-    form_data: OAuth2PasswordRequestForm = Depends(), uow: UnitOfWork = Depends(get_uow)
-):
+    form_data: Annotated[OAuth2PasswordRequestForm, Depends()],
+    uow: Annotated[UnitOfWork, Depends(get_uow)],
+) -> Token:
     async with uow:
         user = await uow.users.get_by_username(form_data.username)
 

@@ -1,3 +1,5 @@
+from typing import Annotated
+
 from fastapi import Depends, HTTPException, status
 from fastapi.security import OAuth2PasswordBearer
 from sqlalchemy.ext.asyncio import AsyncSession
@@ -5,18 +7,22 @@ from sqlalchemy.ext.asyncio import AsyncSession
 from app.core.security import decode_access_token
 from app.db.connection import get_async_session
 from app.repositories.unit_of_work import UnitOfWork
+from app.schemas.user import UserResponse
 
 oauth2_scheme = OAuth2PasswordBearer(tokenUrl="auth/token")
 
 
-async def get_uow(session: AsyncSession = Depends(get_async_session)) -> UnitOfWork:
+async def get_uow(
+    session: Annotated[AsyncSession, Depends(get_async_session)],
+) -> UnitOfWork:
     """Single dependency for UnitOfWork - eliminates your redundancy problem."""
     return UnitOfWork(session)
 
 
 async def get_current_user(
-    token: str = Depends(oauth2_scheme), uow: UnitOfWork = Depends(get_uow)
-):
+    token: Annotated[str, Depends(oauth2_scheme)],
+    uow: Annotated[UnitOfWork, Depends(get_uow)],
+) -> UserResponse:
     """Get current user - uses the UnitOfWork dependency."""
     try:
         payload = decode_access_token(token)
@@ -25,11 +31,11 @@ async def get_current_user(
             raise HTTPException(
                 status_code=status.HTTP_401_UNAUTHORIZED, detail="Invalid token"
             )
-    except Exception:
+    except Exception as err:
         raise HTTPException(
             status_code=status.HTTP_401_UNAUTHORIZED,
             detail="Could not validate credentials",
-        )
+        ) from err
 
     async with uow:
         user = await uow.users.get_one(id=int(user_id))

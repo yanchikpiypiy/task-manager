@@ -4,7 +4,7 @@ from fastapi.middleware.cors import CORSMiddleware
 from loguru import logger
 
 from app.core.config import settings
-from app.routers import healthcheck, user, auth
+from app.routers import auth, healthcheck, user
 
 app = FastAPI()
 
