@@ -10,7 +10,7 @@ from sqlalchemy.ext.asyncio import async_engine_from_config
 from alembic import context  # type: ignore
 from app.db.connection import DATABASE_URL
 from app.models.Base import Base
-import app.models.User
+from app.models.User import User
 
 config = context.config
 section = config.config_ini_section

@@ -1,21 +1,22 @@
 from __future__ import annotations
+
 from abc import ABC, abstractmethod
 
 from sqlalchemy.ext.asyncio import AsyncSession
-from app.repositories.base_repository import BaseRepository
-from app.repositories.user_repository import UserRepository
+
 from app.models.User import User
+from app.repositories.user_repository import UserRepository
 
 
 class AbstractUnitOfWork(ABC):
     users: UserRepository
 
     @abstractmethod
-    def commit(self) -> None:
+    async def commit(self) -> None:
         pass
 
     @abstractmethod
-    def rollback(self) -> None:
+    async def rollback(self) -> None:
         pass
 
 

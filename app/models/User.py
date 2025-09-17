@@ -1,5 +1,6 @@
+from sqlalchemy import Column, String
+
 from app.models.Base import BaseModel
-from sqlalchemy import Column, String, Boolean, DateTime
 
 
 class User(BaseModel):

@@ -1,27 +1,34 @@
 from datetime import datetime
-from pydantic import BaseModel, EmailStr, constr
-from typing import Optional
+
+# If you want to use Optional, import it properly:
+from pydantic import BaseModel, EmailStr
 
 
 class UserBase(BaseModel):
-    username: constr(min_length=3, max_length=50)
+    username: str
     email: EmailStr
 
 
 class UserCreate(UserBase):
-    password: constr(min_length=6)
+    password: str
 
 
 class UserResponse(UserBase):
     id: int
-    created_date: Optional[datetime]
-    updated_date: Optional[datetime]
+    created_date: datetime | None
+    updated_date: datetime | None
 
     class Config:
         orm_mode = True
 
 
 class UserUpdate(BaseModel):
-    username: Optional[constr(min_length=3, max_length=50)] = None
-    email: Optional[EmailStr] = None
-    password: Optional[constr(min_length=6)] = None
+    # Use modern union syntax (Python 3.10+)
+    username: str | None = None
+    email: EmailStr | None = None
+    password: str | None = None
+
+
+class Token(BaseModel):
+    access_token: str
+    token_type: str
