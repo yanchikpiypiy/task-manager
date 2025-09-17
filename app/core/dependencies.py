@@ -6,8 +6,10 @@ from sqlalchemy.ext.asyncio import AsyncSession
 
 from app.core.security import decode_access_token
 from app.db.connection import get_async_session
+from app.models.User import User
 from app.repositories.unit_of_work import UnitOfWork
-from app.schemas.user import UserResponse
+from app.services.auth_service import AuthService
+from app.services.user_service import UserService
 
 oauth2_scheme = OAuth2PasswordBearer(tokenUrl="auth/token")
 
@@ -15,15 +17,21 @@ oauth2_scheme = OAuth2PasswordBearer(tokenUrl="auth/token")
 async def get_uow(
     session: Annotated[AsyncSession, Depends(get_async_session)],
 ) -> UnitOfWork:
-    """Single dependency for UnitOfWork - eliminates your redundancy problem."""
     return UnitOfWork(session)
+
+
+async def get_auth_service(uow: Annotated[UnitOfWork, Depends(get_uow)]) -> AuthService:
+    return AuthService(uow)
+
+
+async def get_user_service(uow: Annotated[UnitOfWork, Depends(get_uow)]) -> UserService:
+    return UserService(uow)
 
 
 async def get_current_user(
     token: Annotated[str, Depends(oauth2_scheme)],
     uow: Annotated[UnitOfWork, Depends(get_uow)],
-) -> UserResponse:
-    """Get current user - uses the UnitOfWork dependency."""
+) -> User:
     try:
         payload = decode_access_token(token)
         user_id = payload.get("sub")

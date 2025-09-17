@@ -23,12 +23,12 @@ def create_access_token(
     username: str, user_id: int, expires_delta: timedelta | None = None
 ) -> str:
     payload: dict[str, Any] = {
-        "sub": str(user_id),  # ensures sub is always a string
+        "sub": str(user_id),
         "username": username,
     }
 
     expire: datetime = datetime.utcnow() + (expires_delta or timedelta(minutes=15))
-    payload.update({"exp": int(expire.timestamp())})  # exp should be an int timestamp
+    payload.update({"exp": int(expire.timestamp())})
 
     return jwt.encode(payload, settings.SECRET_KEY, algorithm=settings.ALGORITHM)
 

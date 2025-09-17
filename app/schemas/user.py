@@ -1,6 +1,5 @@
 from datetime import datetime
 
-# If you want to use Optional, import it properly:
 from pydantic import BaseModel, EmailStr
 
 
@@ -18,12 +17,10 @@ class UserResponse(UserBase):
     created_date: datetime | None
     updated_date: datetime | None
 
-    class Config:
-        orm_mode = True
+    model_config = {"from_attributes": True}
 
 
 class UserUpdate(BaseModel):
-    # Use modern union syntax (Python 3.10+)
     username: str | None = None
     email: EmailStr | None = None
     password: str | None = None

@@ -5,7 +5,7 @@ from app.models.User import User
 from .base_repository import BaseRepository
 
 
-class UserRepository(BaseRepository):  # Generic type hint
+class UserRepository(BaseRepository):
     def __init__(self, session: AsyncSession, model: type[User] = User) -> None:
         super().__init__(session, model)
 
