@@ -11,6 +11,7 @@ from alembic import context  # type: ignore
 from app.db.connection import DATABASE_URL
 from app.models.Base import Base
 from app.models.User import User  # noqa: F401
+from app.models.Workspace import Workspace, WorkspaceMember  # noqa: F401
 
 config = context.config
 section = config.config_ini_section

@@ -4,11 +4,16 @@ from typing import Self
 from sqlalchemy.ext.asyncio import AsyncSession
 
 from app.models.User import User
+from app.models.Workspace import Workspace, WorkspaceMember
 from app.repositories.user_repository import UserRepository
+from app.repositories.workspace_members_repository import WorkspaceMemberRepository
+from app.repositories.workspace_repository import WorkspaceRepository
 
 
 class AbstractUnitOfWork(ABC):
     users: UserRepository
+    workspaces: WorkspaceRepository
+    workspace_members: WorkspaceMemberRepository
 
     @abstractmethod
     async def commit(self) -> None:
@@ -23,6 +28,12 @@ class UnitOfWork(AbstractUnitOfWork):
     def __init__(self, session: AsyncSession) -> None:
         self.session = session
         self.users: UserRepository = UserRepository(self.session, model=User)
+        self.workspaces: WorkspaceRepository = WorkspaceRepository(
+            self.session, model=Workspace
+        )
+        self.workspace_members: WorkspaceMemberRepository = WorkspaceMemberRepository(
+            self.session, model=WorkspaceMember
+        )
 
     async def __aenter__(self) -> Self:
         return self

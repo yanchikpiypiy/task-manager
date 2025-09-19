@@ -1,5 +1,4 @@
 """Add user table
-
 Revision ID: 0001
 Revises:
 Create Date: 2025-09-18 11:55:02.216709
