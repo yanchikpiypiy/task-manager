@@ -4,7 +4,7 @@ from fastapi.middleware.cors import CORSMiddleware
 from loguru import logger
 
 from app.core.config import settings
-from app.routers import healthcheck
+from app.routers import auth, healthcheck, user
 
 app = FastAPI()
 
@@ -12,7 +12,8 @@ app = FastAPI()
 logger.add("logs/app.log", rotation="250 MB", compression="zip", level="INFO")
 
 app.include_router(healthcheck.router)
-
+app.include_router(user.router, prefix="/user")
+app.include_router(auth.router, prefix="/auth")
 
 origins = [
     "http://localhost:3000",

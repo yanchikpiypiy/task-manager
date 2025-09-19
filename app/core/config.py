@@ -23,6 +23,9 @@ class Settings(BaseSettings):
     CELERY_BROKER_URL: str
     CELERY_RESULT_BACKEND: str
 
+    SECRET_KEY: str
+    ALGORITHM: str
+
     class Config:
         env_file = ".env"
         extra = "ignore"
