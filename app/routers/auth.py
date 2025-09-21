@@ -7,7 +7,7 @@ from app.core.dependencies import get_auth_service
 from app.schemas.user import Token, UserCreate, UserResponse
 from app.services.auth_service import AuthService
 
-router = APIRouter()
+router = APIRouter(prefix="/auth", tags=["auth"])
 
 
 @router.post(

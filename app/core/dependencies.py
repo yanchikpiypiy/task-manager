@@ -10,6 +10,8 @@ from app.models.User import User
 from app.repositories.unit_of_work import UnitOfWork
 from app.services.auth_service import AuthService
 from app.services.user_service import UserService
+from app.services.workspace_member_service import WorkspaceMemberService
+from app.services.workspace_service import WorkspaceService
 
 oauth2_scheme = OAuth2PasswordBearer(tokenUrl="auth/token")
 
@@ -26,6 +28,18 @@ async def get_auth_service(uow: Annotated[UnitOfWork, Depends(get_uow)]) -> Auth
 
 async def get_user_service(uow: Annotated[UnitOfWork, Depends(get_uow)]) -> UserService:
     return UserService(uow)
+
+
+async def get_workspace_service(
+    uow: Annotated[UnitOfWork, Depends(get_uow)],
+) -> WorkspaceService:
+    return WorkspaceService(uow)
+
+
+async def get_workspace_member_service(
+    uow: Annotated[UnitOfWork, Depends(get_uow)],
+) -> WorkspaceMemberService:
+    return WorkspaceMemberService(uow)
 
 
 async def get_current_user(

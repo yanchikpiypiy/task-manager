@@ -6,7 +6,7 @@ from app.core.dependencies import get_current_user, get_user_service
 from app.schemas.user import UserResponse, UserUpdate
 from app.services.user_service import UserService
 
-router = APIRouter()
+router = APIRouter(prefix="/user", tags=["user"])
 
 
 @router.get("/me", response_model=UserResponse)
