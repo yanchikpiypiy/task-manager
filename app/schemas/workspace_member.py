@@ -18,8 +18,9 @@ class MemberRoleUpdate(BaseModel):
 class MemberResponse(BaseModel):
     id: int
     user_id: int
+    username: str
+    email: str
     role: WorkspaceRole
-    user: UserResponse | None = None
     created_date: datetime | None
     updated_date: datetime | None
 

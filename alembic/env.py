@@ -10,6 +10,8 @@ from sqlalchemy.ext.asyncio import async_engine_from_config
 from alembic import context  # type: ignore
 from app.db.connection import DATABASE_URL
 from app.models.Base import Base
+from app.models.Project import Project  # noqa: F401
+from app.models.Ticket import Ticket  # noqa: F401
 from app.models.User import User  # noqa: F401
 from app.models.Workspace import Workspace, WorkspaceMember  # noqa: F401
 

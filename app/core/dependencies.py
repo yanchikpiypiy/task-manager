@@ -9,6 +9,8 @@ from app.db.connection import get_async_session
 from app.models.User import User
 from app.repositories.unit_of_work import UnitOfWork
 from app.services.auth_service import AuthService
+from app.services.project_service import ProjectService
+from app.services.ticket_service import TicketService
 from app.services.user_service import UserService
 from app.services.workspace_member_service import WorkspaceMemberService
 from app.services.workspace_service import WorkspaceService
@@ -40,6 +42,18 @@ async def get_workspace_member_service(
     uow: Annotated[UnitOfWork, Depends(get_uow)],
 ) -> WorkspaceMemberService:
     return WorkspaceMemberService(uow)
+
+
+async def get_project_service(
+    uow: Annotated[UnitOfWork, Depends(get_uow)],
+) -> ProjectService:
+    return ProjectService(uow)
+
+
+async def get_ticket_service(
+    uow: Annotated[UnitOfWork, Depends(get_uow)],
+) -> TicketService:
+    return TicketService(uow)
 
 
 async def get_current_user(

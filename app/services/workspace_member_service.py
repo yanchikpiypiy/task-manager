@@ -1,6 +1,7 @@
 from app.models.enums import WorkspaceRole
 from app.models.Workspace import Workspace, WorkspaceMember
 from app.repositories.unit_of_work import UnitOfWork
+from app.schemas.user import UserResponse
 from app.schemas.workspace_member import (
     MemberAdd,
     MemberResponse,
@@ -50,10 +51,16 @@ class WorkspaceMemberService:
             raise ValueError("Cannot modify or remove workspace owner")
 
     def _to_member_response(self, member: WorkspaceMember) -> MemberResponse:
-        """Detach ORM relationships and validate into schema"""
-        member_dict = member.__dict__.copy()
-        member_dict["user"] = None
-        return MemberResponse.model_validate(member_dict)
+        """Flatten user info into the member response"""
+        return MemberResponse(
+            id=member.id,
+            user_id=member.user_id,
+            username=member.user.username if member.user else None,
+            email=member.user.email if member.user else None,
+            role=member.role,
+            created_date=member.created_date,
+            updated_date=member.updated_date,
+        )
 
     async def add_member(
         self, workspace_id: int, member_data: MemberAdd, actor_id: int
@@ -80,7 +87,7 @@ class WorkspaceMemberService:
                     "role": member_data.role.value,
                 }
             )
-            return self._to_member_response(new_member)
+            return await self._to_member_response(new_member)
 
     async def list_members(
         self, workspace_id: int, actor_id: int
@@ -113,7 +120,7 @@ class WorkspaceMemberService:
             updated_member = await self.uow.workspace_members.update_one(
                 member.id, {"role": role_data.role.value}
             )
-            return self._to_member_response(updated_member)
+            return await self._to_member_response(updated_member)
 
     async def remove_member(
         self, workspace_id: int, target_user_id: int, actor_id: int
@@ -132,7 +139,7 @@ class WorkspaceMemberService:
                 "Target user is not a member of this workspace",
             )
 
-            member_response = self._to_member_response(member)
+            member_response = await self._to_member_response(member)
             await self.uow.workspace_members.delete_one(member.id)
             return member_response
 

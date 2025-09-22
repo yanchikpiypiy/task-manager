@@ -4,7 +4,15 @@ from fastapi.middleware.cors import CORSMiddleware
 from loguru import logger
 
 from app.core.config import settings
-from app.routers import auth, healthcheck, user, workspace, workspace_members
+from app.routers import (
+    auth,
+    healthcheck,
+    project,
+    ticket,
+    user,
+    workspace,
+    workspace_member,
+)
 
 app = FastAPI()
 
@@ -15,7 +23,9 @@ app.include_router(healthcheck.router)
 app.include_router(user.router)
 app.include_router(auth.router)
 app.include_router(workspace.router)
-app.include_router(workspace_members.router)
+app.include_router(workspace_member.router)
+app.include_router(project.router)
+app.include_router(ticket.router)
 origins = [
     "http://localhost:3000",
     "http://127.0.0.1:3000",

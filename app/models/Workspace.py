@@ -14,7 +14,9 @@ class Workspace(BaseModel):
     status = Column(
         Enum(WorkspaceStatus), default=WorkspaceStatus.ACTIVE, nullable=False
     )
-
+    projects = relationship(
+        "Project", back_populates="workspace", cascade="all, delete-orphan"
+    )
     owner = relationship("User", foreign_keys=[owner_id])
     members = relationship("WorkspaceMember", back_populates="workspace")
 
