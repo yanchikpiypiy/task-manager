@@ -1,0 +1,28 @@
+from datetime import datetime
+
+from pydantic import BaseModel
+
+from app.models.enums import ProjectStatus
+
+
+class ProjectCreate(BaseModel):
+    name: str
+    description: str | None = None
+
+
+class ProjectUpdate(BaseModel):
+    name: str | None = None
+    description: str | None = None
+    status: ProjectStatus | None = None
+
+
+class ProjectResponse(BaseModel):
+    id: int
+    workspace_id: int
+    name: str
+    description: str | None
+    status: ProjectStatus
+    created_date: datetime | None
+    updated_date: datetime | None
+
+    model_config = {"from_attributes": True}

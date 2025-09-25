@@ -1,0 +1,10 @@
+line-length = 88
+target-version = "py312"
+
+[lint]
+select = ["E", "F", "B", "I", "UP", "N", "C90", "PL", "RUF"]
+ignore = ["E501"]
+
+[format]
+quote-style = "double"
+indent-style = "space"
